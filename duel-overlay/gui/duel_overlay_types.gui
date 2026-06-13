@@ -636,165 +636,146 @@ types DuelTypes {
 			fontsize = 15
 			margin_top = 1
 		}
-
-
-
 	}
 
 	type duel_overlay = hbox {
 		datacontext = "[EventWindow.AccessEventWindowData]"
-		#parentanchor = right
-		#position = { -50 5 }
+		layoutpolicy_horizontal = expanding
 		margin = { 50 0 }
 		maximumsize = { -1 42 }
-		#size = { 100% 42 }
+		
 		block "duel_attacker" {
 			visible = "[GetScriptedGui('is_attacker').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 		}
-		layoutpolicy_horizontal = expanding
+		
 		background = {
 			using = Background_Area_Dark
 			margin = { -30 9 }
+			margin_right = -25
 
 			modify_texture = {
-				texture = "gfx/mask_center_short.dds"
+				texture = "gfx/mask_center.dds"
 				blend_mode = alphamultiply
 			}
 		}
-
-		#using = Animation_ShowHide_Standard
-
-		flowcontainer = {
+		
+		container = {
 			ignoreinvisible = yes
-			position = { 0 0 }
-			# parentanchor = vcenter
-			maximumsize = { 400 45 }
-			minimumsize = { 190 45 }
-			#spacing = -3
-
-			using = Animation_Character_Window_Refresh
 			flowcontainer = {
-				parentanchor = vcenter
-				using = tooltip_below
-				# tooltip = "[EventWindowData.GetPortraitCharacter('left_portrait').GetProwessBreakdown]"
-				tooltipwidget = {
-					container = {
-						using = GeneralTooltipSetup
-						alwaystransparent = no
+				ignoreinvisible = yes
+				maximumsize = { 400 45 }
+				minimumsize = { 190 45 }
+				position = { 0 5 }
 
-						widget = {
-							name = "background"
-							using = DefaultTooltipBackground
-							size = { 100% 100% }
+				using = Animation_Character_Window_Refresh
+				
+				flowcontainer = {
+					parentanchor = vcenter
+					using = tooltip_below
+
+					tooltipwidget = {
+						container = {
+							using = GeneralTooltipSetup
 							alwaystransparent = no
-						}
 
-						flowcontainer = {
-							margin = { 20 20 }
-							direction = vertical
-							spacing = 10
-
-							text_multi = {
-								max_width = 350
-								autoresize = yes
-								text = "[EventWindowData.GetPortraitCharacter('left_portrait').GetProwessBreakdown]"
+							widget = {
+								name = "background"
+								using = DefaultTooltipBackground
+								size = { 100% 100% }
+								alwaystransparent = no
 							}
 
-							margin_widget = {
-								size = { 100% 3 }
-								margin_right = 40
-								divider_light = {
-									size = { 100% 3 }
+							flowcontainer = {
+								margin = { 20 20 }
+								direction = vertical
+								spacing = 10
+
+								text_multi = {
+									max_width = 350
+									autoresize = yes
+									text = "[EventWindowData.GetPortraitCharacter('left_portrait').GetProwessBreakdown]"
 								}
-							}
+
+								margin_widget = {
+									size = { 100% 3 }
+									margin_right = 40
+									divider_light = {
+										size = { 100% 3 }
+									}
+								}
 
 
-							text_multi = {
-								max_width = 350
-								autoresize = yes
-								text = "prowess_tip"
+								text_multi = {
+									max_width = 350
+									autoresize = yes
+									text = "prowess_tip"
+								}
 							}
 						}
 					}
-				}
-				icon = {
-					parentanchor = vcenter
-					name = "prowess_icon"
-					size = { 40 40 }
-					texture = "gfx/interface/icons/icon_prowess.dds"
-				}
+					
+					icon = {
+						parentanchor = vcenter
+						name = "prowess_icon"
+						size = { 40 40 }
+						texture = "gfx/interface/icons/icon_prowess.dds"
+					}
 
-				text_single = {
-					name = "prowess_value"
-					raw_text = "#high [EventWindowData.GetPortraitCharacter('left_portrait').GetProwess|0]"
-					align = vcenter|nobaseline
-					fontsize = 20
-					autoresize = no
-					size = { 25 40 }
-					margin_top = 1
-				}
-			}
-
-			widget = {
-				size = { 15 0 }
-			}
-
-			flowcontainer = {
-				ignoreinvisible = yes
-				parentanchor = vcenter
-				using = tooltip_below
-
-				block "injury_risk_left" {
-					tooltip = "injury_risk_tt"
-				}
-
-				block "injury_left" {
-					injury_risk_widget = {
+					text_single = {
+						name = "prowess_value"
+						raw_text = "#high [EventWindowData.GetPortraitCharacter('left_portrait').GetProwess|0]"
+						align = vcenter|nobaseline
+						fontsize = 20
+						autoresize = no
+						size = { 25 40 }
+						margin_top = 1
 					}
 				}
 
 				widget = {
-					size = { 10 0 }
+					size = { 15 0 }
 				}
 
-				text_single = {
-					block "injury_text_left" {
-						visible = "[GreaterThan_CFixedPoint(GuiScope.SetRoot(EventWindowData.GetPortraitCharacter('left_portrait').MakeScope).ScriptValue('sc_attacker_injury_check_UI'), '(CFixedPoint)0.0')]"
-						datacontext = "[EventWindowData.GetPortraitCharacter('left_portrait')]"
-						raw_text = "#n [GuiScope.SetRoot(EventWindowData.GetPortraitCharacter('left_portrait').MakeScope).ScriptValue('sc_attacker_injury_check_UI')|%0]"
+				flowcontainer = {
+					ignoreinvisible = yes
+					parentanchor = vcenter
+					using = tooltip_below
+
+					block "injury_risk_left" {
+						tooltip = "injury_risk_tt"
 					}
-					align = vcenter
-					fontsize = 20
-					autoresize = no
-					size = { 70 40 }
-				}
 
-				text_single = {
-					block "injury_text_left_0" {
-						visible = "[LessThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(EventWindowData.GetPortraitCharacter('left_portrait').MakeScope).ScriptValue('sc_attacker_injury_check_UI'), '(CFixedPoint)0.0')]"
+					block "injury_left" {
+						injury_risk_widget = {}
 					}
-					raw_text = " 0% "
-					align = vcenter
-					fontsize = 20
-					autoresize = no
-					size = { 70 40 }
-				}
 
-				# injury_score = {
-				# 	blockoverride "margins" {
-				# 		margin_right = 30
-				# 		margin_left = 0
-				# 	}
-				#
-				# 	blockoverride "injury_score" {
-				# 		text = "[GuiScope.SetRoot(EventWindowData.GetPortraitCharacter('left_portrait').MakeScope).ScriptValue('injury_risk')|0-]"
-				# 	}
-				#
-				#
-				# 	blockoverride "injury_bonus" {
-				# 		text = "#low ([GuiScope.SetRoot(EventWindowData.GetPortraitCharacter('left_portrait').MakeScope).ScriptValue('injury_bonus')|-=0])"
-				# 	}
-				# }
+					widget = {
+						size = { 10 0 }
+					}
+
+					text_single = {
+						block "injury_text_left" {
+							visible = "[GreaterThan_CFixedPoint(GuiScope.SetRoot(EventWindowData.GetPortraitCharacter('left_portrait').MakeScope).ScriptValue('sc_attacker_injury_check_UI'), '(CFixedPoint)0.0')]"
+							datacontext = "[EventWindowData.GetPortraitCharacter('left_portrait')]"
+							raw_text = "#n [GuiScope.SetRoot(EventWindowData.GetPortraitCharacter('left_portrait').MakeScope).ScriptValue('sc_attacker_injury_check_UI')|%0]"
+						}
+						align = vcenter
+						fontsize = 20
+						autoresize = no
+						size = { 70 40 }
+					}
+
+					text_single = {
+						block "injury_text_left_0" {
+							visible = "[LessThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(EventWindowData.GetPortraitCharacter('left_portrait').MakeScope).ScriptValue('sc_attacker_injury_check_UI'), '(CFixedPoint)0.0')]"
+						}
+						raw_text = " 0% "
+						align = vcenter
+						fontsize = 20
+						autoresize = no
+						size = { 70 40 }
+					}
+				}
 			}
 		}
 
@@ -1130,92 +1111,88 @@ types DuelTypes {
 			}
 		}
 
-		# widget = {
-		# 	size = { 190 45 }
-		#
-		# }
-		flowcontainer = {
+		container = {
 			ignoreinvisible = yes
-			position = { 0 0 }
-			# parentanchor = vcenter|right
-			minimumsize = { 190 45 }
-			maximumsize = { 400 45 }
-			#spacing = -3
-
-			using = Animation_Character_Window_Refresh
-
 			flowcontainer = {
+				position = { 0 5 }
 				ignoreinvisible = yes
-				parentanchor = vcenter
-				using = tooltip_below
-
-				block "injury_risk_right" {
-					tooltip = "injury_risk_defender_tt"
-				}
-
-				text_single = {
-					block "injury_text_right" {
-						visible = "[GreaterThan_CFixedPoint(GuiScope.SetRoot(EventWindowData.GetPortraitCharacter('right_portrait').MakeScope).ScriptValue('sc_defender_injury_check_UI'), '(CFixedPoint)0.0')]"
-						raw_text = "#n [GuiScope.SetRoot(EventWindowData.GetPortraitCharacter('right_portrait').MakeScope).ScriptValue('sc_defender_injury_check_UI')|%0]"
-					}
-					align = vcenter|right
-					fontsize = 20
-					autoresize = no
-					size = { 70 40 }
-				}
-
-				text_single = {
-					block "injury_text_right_0" {
-						visible = "[LessThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(EventWindowData.GetPortraitCharacter('right_portrait').MakeScope).ScriptValue('sc_defender_injury_check_UI'), '(CFixedPoint)0.0')]"
-					}
-					raw_text = "0% "
-					align = vcenter|right
-					fontsize = 20
-					autoresize = no
-					size = { 70 40 }
-				}
-
-				widget = {
-					size = { 10 0 }
-				}
-
-				block "injury_right" {
-					injury_risk_widget_right = { }
-					}
-				}
-
-				widget = {
-					size = { 15 0 }
-				}
-
+				minimumsize = { 190 45 }
+				maximumsize = { 400 45 }
+				
+				using = Animation_Character_Window_Refresh
+				
 				flowcontainer = {
 					ignoreinvisible = yes
 					parentanchor = vcenter
-					# tooltip = "[EventWindowData.GetPortraitCharacter('right_portrait').GetProwessBreakdown]"
+					using = tooltip_below
+					
+					block "injury_risk_right" {
+						tooltip = "injury_risk_defender_tt"
+					}
+					
+					text_single = {
+						block "injury_text_right" {
+							visible = "[GreaterThan_CFixedPoint(GuiScope.SetRoot(EventWindowData.GetPortraitCharacter('right_portrait').MakeScope).ScriptValue('sc_defender_injury_check_UI'), '(CFixedPoint)0.0')]"
+							raw_text = "#n [GuiScope.SetRoot(EventWindowData.GetPortraitCharacter('right_portrait').MakeScope).ScriptValue('sc_defender_injury_check_UI')|%0]"
+						}
+						align = vcenter|right
+						fontsize = 20
+						autoresize = no
+						size = { 70 40 }
+					}
+					
+					text_single = {
+						block "injury_text_right_0" {
+							visible = "[LessThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(EventWindowData.GetPortraitCharacter('right_portrait').MakeScope).ScriptValue('sc_defender_injury_check_UI'), '(CFixedPoint)0.0')]"
+						}
+						raw_text = "0% "
+						align = vcenter|right
+						fontsize = 20
+						autoresize = no
+						size = { 70 40 }
+					}
+					
+					widget = {
+						size = { 10 0 }
+					}
+					
+					block "injury_right" {
+						injury_risk_widget_right = {}
+					}
+				}
+				
+				widget = {
+					size = { 15 0 }
+				}
+				
+				flowcontainer = {
+					ignoreinvisible = yes
+					parentanchor = vcenter
+					
 					using = tooltip_below
 					tooltipwidget = {
 						container = {
 							using = GeneralTooltipSetup
 							alwaystransparent = no
-
+							
 							widget = {
 								name = "background"
 								using = DefaultTooltipBackground
 								size = { 100% 100% }
 								alwaystransparent = no
 							}
-
+							
 							flowcontainer = {
 								margin = { 20 20 }
 								direction = vertical
 								spacing = 10
-
+								
 								text_multi = {
 									max_width = 350
 									autoresize = yes
 									text = "[EventWindowData.GetPortraitCharacter('right_portrait').GetProwessBreakdown]"
 								}
-
+								
 								margin_widget = {
 									size = { 100% 3 }
 									margin_right = 40
@@ -1223,8 +1200,8 @@ types DuelTypes {
 										size = { 100% 3 }
 									}
 								}
-
-
+								
+								
 								text_multi = {
 									max_width = 350
 									autoresize = yes
@@ -1233,7 +1210,7 @@ types DuelTypes {
 							}
 						}
 					}
-
+					
 					text_single = {
 						name = "prowess_value"
 						raw_text = "#high [EventWindowData.GetPortraitCharacter('right_portrait').GetProwess|0]"
@@ -1243,7 +1220,7 @@ types DuelTypes {
 						size = { 25 40 }
 						margin_top = 1
 					}
-
+					
 					icon = {
 						parentanchor = vcenter
 						name = "prowess_icon"
@@ -1252,7 +1229,7 @@ types DuelTypes {
 					}
 				}
 			}
-
+		}
 	}
 
 	type duel_overlay_defender = duel_overlay {

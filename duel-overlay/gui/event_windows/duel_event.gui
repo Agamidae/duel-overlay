@@ -1,6 +1,10 @@
 window = {
 	name = "duel_event"
 	size = { 1240 650 }
+	# 3 mod changes:
+	# added two duds at the top
+	# two duds at the end of duel_event_content widget
+	# event_settings replaced debug flowcontainer (includes them)
 
 	parentanchor = center
 	widgetanchor = center
@@ -484,6 +488,20 @@ window = {
 
 					vbox = {
 						name = "description_and_options"
+						
+						# mod
+						
+						duel_dud = {
+							blockoverride "size" {
+								size = { 0 45 }
+							}
+						}
+
+						chess_dud = {
+							blockoverride "size" {
+								size = { 0 50 }
+							}
+						}
 
 						state = {
 							name = appear
@@ -547,6 +565,41 @@ window = {
 					}
 				}
 			}
+			
+			# mod
+			duel_dud = {
+				position = { 0 133 }
+				alwaystransparent = no
+
+				blockoverride "size" {
+					size = { 100% 70 }
+				}
+				duel_overlay = { }
+				duel_overlay_defender = { }
+			}
+
+			# this looks weird, but I'm doing it to black the portrait tooltip. I don't want to disable it completely.
+			chess_dud = {
+				alwaystransparent = no
+				position = { 0 133 }
+				blockoverride "size" {
+					size = { 100% 70 }
+				}
+				vbox = {
+					visible = "[GetPlayer.MakeScope.Var('engaged_in_board_game').IsSet]"
+					layoutpolicy_horizontal = expanding
+					chess_overlay = {
+						visible = "[Not(GetPlayer.MakeScope.Var('bg_current_round').IsSet)]"
+					}
+					chess_overlay = {
+						visible = "[GetPlayer.MakeScope.Var('bg_current_round').IsSet]"
+						blockoverride "round" {
+							datacontext = "[GetPlayer]"
+						}
+					}
+					expand = { }
+				}
+			}
 		}
 	}
 	
@@ -562,79 +615,8 @@ window = {
 		using = Event_Window_Debug_OptionTooltips
 	}
 
-	flowcontainer = {
-		name = "debug_stuff"
-		visible = "[InDebugMode]"
-		parentanchor = top|right
-		position = { -40 135 }
-		ignoreinvisible = yes
-
-		button_round = {
-			alwaystransparent = no
-			tooltip = "REGENERATE_EVENT_CONTENTS"
-			using = tooltip_below
-
-			using = Animation_ShowHide_Quick
-			onclick = "[EventWindow.ResetContents]"
-
-			button_replace = {
-				parentanchor = center
-				alwaystransparent = yes
-			}
-		}
-
-		button_round = {
-			size = { 40 40 }
-
-			button_icon = {
-				size = { 100% 100% }
-				texture = "gfx/interface/icons/flat_icons/data_system.dds"
-				tooltip = "TOGGLE_DATA_SYSTEM"
-				using = tooltip_below
-				onclick = "[ExecuteConsoleCommand('Localization.ToggleSkipDataSystemInLocOutput')]"
-				fontsize = 24
-			}
-		}
-
-		button_round = {
-			size = { 40 40 }
-			button_copy = {
-				parentanchor = center
-				onclick = "[EventWindowData.CopyToClipboard]"
-				tooltip = "COPY_EVENT_CONTENTS"
-			}
-		}
-
-		container = {
-			tooltip = "[EventWindowData.GetTriggerBreakdown]"
-			using = tooltip_below
-			icon = {
-				visible = "[EventWindowData.IsTriggerFulfilled]"
-				size = { 40 40 }
-				texture = "gfx/interface/icons/symbols/icon_check.dds"
-			}
-
-			icon = {
-				visible = "[Not( EventWindowData.IsTriggerFulfilled )]"
-				size = { 40 40 }
-				texture = "gfx/interface/icons/symbols/icon_cross.dds"
-			}
-		}
-
-		button = {
-			name = "debug_icon"
-			size = { 40 40 }
-
-			button = {
-				size = { 100% 100% }
-				tooltip = "[EventWindowData.GetDebugInfo]"
-				using = tooltip_below
-				onclick = "[EventWindowData.CopyToClipboard]"
-				onrightclick = "[EventWindowData.DebugOpen]"
-				button_ignore = none
-				raw_text = "?"
-				fontsize = 24
-			}
-		}
+	# mod
+	event_settings = {
+		position = { -94 57 }
 	}
 }

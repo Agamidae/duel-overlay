@@ -1,0 +1,51 @@
+﻿l_russian:
+left_char: "[GuiScope.SetRoot(EventWindow.AccessEventWindowData.GetPortraitCharacter('left_portrait').MakeScope)"
+right_char: "[GuiScope.SetRoot(EventWindow.AccessEventWindowData.GetPortraitCharacter('right_portrait').MakeScope)"
+
+injury_risk_tt: "#T $left_char$.Custom('risk_injury_header')]#!\n$injury_risk_body$\n$injury_gain$"
+injury_risk_body: "$left_char$.Custom('risk_chance_to_die')] так как риск ([EventWindow.AccessEventWindowData.GetPortraitCharacter('left_portrait').MakeScope.Var('sc_attacker_injury_risk_check').GetValue|0]) $left_char$.Custom('risk_compared')] шанса победы ([EventWindow.AccessEventWindowData.GetPortraitCharacter('left_portrait').MakeScope.Var('sc_attacker_duel_success_score').GetValue|0])."
+injury_gain: "Пассивный рост риска: $left_char$.ScriptValue('injury_bonus')|0-=]"
+injury_gain_right: "Пассивный рост риска: $right_char$.ScriptValue('injury_bonus')|0-=]"
+
+injury_risk_defender_tt: "#T $right_char$.Custom('risk_injury_header_def')]#!\n$injury_risk_body_def$\n$injury_gain_right$"
+injury_risk_body_def: "$right_char$.Custom('risk_chance_to_die_def')] так как риск ([EventWindow.AccessEventWindowData.GetPortraitCharacter('right_portrait').MakeScope.Var('sc_defender_injury_risk_check').GetValue|0]) $right_char$.Custom('risk_compared_def')] шанса победы ([EventWindow.AccessEventWindowData.GetPortraitCharacter('right_portrait').MakeScope.Var('sc_defender_duel_success_score').GetValue|0])."
+
+
+injury_risk_tt_right_attacker: "#T $right_char$.Custom('risk_injury_header')]#!\n$injury_risk_body_right$\n$injury_gain_right$"
+injury_risk_body_right: "$right_char$.Custom('risk_chance_to_die')] так как риск ([EventWindow.AccessEventWindowData.GetPortraitCharacter('right_portrait').MakeScope.Var('sc_attacker_injury_risk_check').GetValue|0]) $right_char$.Custom('risk_compared')] шанса победы ([EventWindow.AccessEventWindowData.GetPortraitCharacter('right_portrait').MakeScope.Var('sc_attacker_duel_success_score').GetValue|0])."
+
+
+
+injury_risk_tt_left_defender: "#T $left_char$.Custom('risk_injury_header_def')]#!\n$injury_risk_body_def_left$\n$injury_gain_right$"
+injury_risk_body_def_left: "$left_char$.Custom('risk_chance_to_die_def')] так как риск ([EventWindow.AccessEventWindowData.GetPortraitCharacter('left_portrait').MakeScope.Var('sc_defender_injury_risk_check').GetValue|0]) $left_char$.Custom('risk_compared_def')] шанса победы ([EventWindow.AccessEventWindowData.GetPortraitCharacter('left_portrait').MakeScope.Var('sc_defender_duel_success_score').GetValue|0])."
+
+
+
+risk_injury_none: "Риска ранения нет"
+risk_injury_low: "Низкий риск ранения"
+risk_injury_medium: "Средний риск ранения"
+risk_injury_high: "Высокий риск ранения"
+risk_injury_very_high: "Очень высокий риск ранения"
+
+risk_equal: "не выше"
+risk_lower: "ниже"
+risk_higher: "выше"
+
+risk_no_chance: "Риска проиграть из-за ранения нет,"
+risk_to_lose: "[SCOPE.ScriptValue('sc_attacker_injury_check_UI')|%0-] риск проиграть из-за ранения,"
+risk_to_lose_def: "[SCOPE.ScriptValue('sc_defender_injury_check_UI')|%0-] риск проиграть из-за ранения,"
+
+chance_of_success_attacker_tt: "#t Вероятность успеха#!\n$chance_of_success_attacker_body$"
+chance_of_success_attacker_body: "Ваш шанс победы ([EventWindow.AccessEventWindowData.GetPortraitCharacter('left_portrait').MakeScope.Var('sc_attacker_duel_success_score').GetValue|0]) $left_char$.Custom('score_compared')] соперника ([EventWindow.AccessEventWindowData.GetPortraitCharacter('right_portrait').MakeScope.Var('sc_defender_duel_success_score').GetValue|0]). Чтобы победить, превысьте [EventWindow.AccessEventWindowData.GetPortraitCharacter('right_portrait').GetHersHis] шанс на [EventWindow.AccessEventWindowData.GetPortraitCharacter('right_portrait').MakeScope.Var('success_threshold').GetValue|0] очков$threshold_tip$"
+
+chance_of_success_defender_tt: "#t Likelihood of Success#!\n$chance_of_success_defender_body$"
+chance_of_success_defender_body: "Ваш шанс победы ([EventWindow.AccessEventWindowData.GetPortraitCharacter('left_portrait').MakeScope.Var('sc_defender_duel_success_score').GetValue|0]) $left_char$.Custom('score_compared')] the opponent's ([EventWindow.AccessEventWindowData.GetPortraitCharacter('right_portrait').MakeScope.Var('sc_attacker_duel_success_score').GetValue|0]). Чтобы победить, превысьте [EventWindow.AccessEventWindowData.GetPortraitCharacter('right_portrait').GetHersHis] шанс на [EventWindow.AccessEventWindowData.GetPortraitCharacter('left_portrait').MakeScope.Var('success_threshold').GetValue|0] очков$threshold_tip$"
+
+threshold_tip: " #low (это число уменьшается в последнем раунде)."
+
+toggle_duel: "Режим поединка"
+duel_score: "Очки в поединке"
+
+duel_icons: "Иконки успеха/риска в поединке*"
+duel_icons_tt: "*Изменения вступят в силу в следующем раунде поединка"
+prowess_tip: "#help Высокая доблесть позволяет выбрать более успешные удары.\nЕсли поединок длится слишком долго, доблесть определит победителя."

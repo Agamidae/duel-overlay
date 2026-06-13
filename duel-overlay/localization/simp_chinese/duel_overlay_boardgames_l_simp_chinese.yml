@@ -1,0 +1,13 @@
+﻿l_simp_chinese:
+ failure: "$board_games.0001.tt.failure$"
+ crit_failure: "$board_games.0001.tt.crit_failure$"
+ success: "$board_games.0001.tt.success$"
+ crit_success: "$board_games.0001.tt.crit_success$"
+ boardgame_overlay: "棋盘游戏界面"
+ bg_sudden_death_losing: "当你作为进攻方时，如果你没有获得超过10分，你可能会因[board_game_winning_sudden_death|E]而输掉"
+ bg_sudden_death_winning: "当你作为防御方时，如果你没有获得超过10分，你可能会因[board_game_winning_sudden_death|E]而获胜"
+ bg_last_move: "你的上一个动作是[GetPlayer.MakeScope.Var('bg_move_result').GetFlagName]"
+ bg_your_score: "#t 你的分数#!\n你需要超过10分才能赢得[AddTextIf(GetPlayer.MakeScope.Var('bg_current_round').IsSet, '. Or to survive 4 rounds, as you are the defender.')]"
+ bg_win_tally: "#t 总局数：#!\n胜利：[GetPlayer.MakeScope.Var('bg_win_tally').GetValue|0+]\n失败：[GetPlayer.MakeScope.Var('bg_loss_tally').GetValue|0-]"
+ bg_current_round: "#T 当前回合"
+ bg_enemy_score: "#t 对手分数#!\n对方需要超过10分才能赢得[AddTextIf(Not(GetPlayer.MakeScope.Var('bg_current_round').IsSet), '. Or to survive 4 rounds, as they are the defender.')]"

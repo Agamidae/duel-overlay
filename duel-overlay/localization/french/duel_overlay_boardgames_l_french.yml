@@ -1,0 +1,14 @@
+﻿l_french:
+ failure: "$board_games.0001.tt.failure$"
+ crit_failure: "$board_games.0001.tt.crit_failure$"
+ success: "$board_games.0001.tt.success$"
+ crit_success: "$board_games.0001.tt.crit_success$"
+  
+ boardgame_overlay: "Superposition de jeux de société"
+ bg_sudden_death_losing: "Vous pourriez perdre à cause du [board_game_winning_sudden_death|E] si vous ne gagnez pas plus de 10 points, car vous êtes l'attaquant"
+ bg_sudden_death_winning: "Vous pourriez gagner grâce au [board_game_winning_sudden_death|E] si votre adversaire ne gagne pas plus de 10 points, car vous êtes le défenseur"
+ bg_last_move: "Votre dernier mouvement était un [GetPlayer.MakeScope.Var('bg_move_result').GetFlagName]"
+ bg_your_score: "#t Votre score#!\nYou a besoin de plus de 10 points pour gagner[AddTextIf(GetPlayer.MakeScope.Var('bg_current_round').IsSet, '. Or to survive 4 rounds, as you are the defender.')]"
+ bg_win_tally: "#t Total de parties : #!\nVictories: [GetPlayer.MakeScope.Var('bg_win_tally').GetValue|0+]\nPertes : [GetPlayer.MakeScope.Var('bg_loss_tally').GetValue|0-]"
+ bg_current_round: "#T Tour en cours"
+ bg_enemy_score: "#t Score de l'adversaire#! \nIl leur faut plus de 10 points pour gagner[AddTextIf(Not(GetPlayer.MakeScope.Var('bg_current_round').IsSet), '. Or to survive 4 rounds, as they are the defender.')]"

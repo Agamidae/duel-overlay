@@ -1,0 +1,25 @@
+﻿l_russian:
+failure: "$board_games.0001.tt.failure$"
+crit_failure: "$board_games.0001.tt.crit_failure$"
+success: "$board_games.0001.tt.success$"
+crit_success: "$board_games.0001.tt.crit_success$"
+
+boardgame_overlay: "Показывать в настольных играх"
+bg_sudden_death_losing: "Вы можете проиграть, если не наберёте больше 10 очков, так как вы нападающий игрок ([board_game_winning_sudden_death|E])"
+bg_sudden_death_winning: "Вы можете победить, если противник не наберёте больше 10 очков, так как вы защитник в игре ([board_game_winning_sudden_death|E])"
+bg_last_move: "Результат вашего прошлого хода: [GetPlayer.MakeScope.Var('bg_move_result').GetFlagName]"
+bg_your_score: "#t Ваши очки#!\nДля победы, наберите больше 10 очков [AddTextIf(GetPlayer.MakeScope.Var('bg_current_round').IsSet, '. Или продержитесь 4 раунда, так как вы защитник в игре.')]"
+bg_win_tally: "#t Всего игр: #!\nПобеды: [GetPlayer.MakeScope.Var('bg_win_tally').GetValue|0+]\nПоражения: [GetPlayer.MakeScope.Var('bg_loss_tally').GetValue|0-]"
+bg_current_round: "#T Текущий раунд"
+bg_enemy_score: "#t Очки противника#! \nДля победы, им нужно больше 10 очков[AddTextIf(Not(GetPlayer.MakeScope.Var('bg_current_round').IsSet), '. Или продержаться 4 раунда, так как вы нападающий игрок.')]"
+game_concept_board_game_type_desc: "В [Concept( 'board_game', 'настольной игре' )|E] необходимо найти верный стиль игры для [Concept( 'board_game_type_counter', 'противодействия' )|E] противнику. Контрмеры заметно снижают его счет даже в случае победы. Опытные игроки могут учитывать ваши навыки и намеренно противодействовать #EMP вам#!.\n\n$game_concept_board_game_type_chess_desc$\n\n$game_concept_board_game_type_pachisi_desc$\n\n$game_concept_board_game_type_hnefatafl_desc$\n\n$game_concept_board_game_type_tabula_desc$"
+
+ game_concept_board_game_winning_sudden_death:0 "Преимущество защитника"
+ game_concept_board_game_winning_desc:0 "Победа в [Concept( 'board_game', 'настольной игре' )|E] достигается двумя способами:\n$EFFECT_LIST_BULLET$ Один игрок первым достигает победного количества очков.\n$EFFECT_LIST_BULLET$ Защищающийся игрок всегда считается победителем, если исход неясен по истечении [EmptyScope.ScriptValue('bg_round_cap_value')|0] раунда."
+
+ board_games.0001.a.tt:0 "[SCOPE.Custom('BG_GameType')|U] — игра, где навык [SCOPE.Custom('BG_CounterSkill_Diplomacy')|l] бьёт [diplomacy|El]"
+ board_games.0001.b.tt:0 "[SCOPE.Custom('BG_GameType')|U] — игра, где навык [SCOPE.Custom('BG_CounterSkill_martial')|l] бьёт [martial|El]"
+ board_games.0001.c.tt:0 "[SCOPE.Custom('BG_GameType')|U] — игра, где навык [SCOPE.Custom('BG_CounterSkill_Stewardship')|l] бьёт [stewardship|El]"
+ board_games.0001.d.tt:0 "[SCOPE.Custom('BG_GameType')|U] — игра, где навык [SCOPE.Custom('BG_CounterSkill_Intrigue')|l] бьёт [intrigue|El]"
+ board_games.0001.e.tt:0 "[SCOPE.Custom('BG_GameType')|U] — игра, где навык [SCOPE.Custom('BG_CounterSkill_Learning')|l] бьёт [learning|El]"
+ board_games.0001.f.tt:0 "[SCOPE.Custom('BG_GameType')|U] — игра, где навык [SCOPE.Custom('BG_CounterSkill_Prowess')|l] бьёт [prowess|El]"

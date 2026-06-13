@@ -1,0 +1,52 @@
+﻿l_french:
+ left_char: "[GuiScope.SetRoot(EventWindow.AccessEventWindowData.GetPortraitCharacter('left_portrait').MakeScope)"
+ right_char: "[GuiScope.SetRoot(EventWindow.AccessEventWindowData.GetPortraitCharacter('right_portrait').MakeScope)"
+  
+ injury_risk_tt: "#T $left_char$.Custom('risk_injury_header')]#!\n$injury_risk_body$\n$injury_gain$"
+ injury_risk_body: "$left_char$.Custom('risk_chance_to_die')] car le score de risque ([EventWindow.AccessEventWindowData.GetPortraitCharacter('left_portrait').MakeScope.Var('sc_attacker_injury_risk_check').GetValue|0]) est $left_char$.Custom('risk_compared')] Score de réussite ([EventWindow.AccessEventWindowData.GetPortraitCharacter('left_portrait').MakeScope.Var('sc_attacker_duel_success_score').GetValue|0])."
+ injury_gain: "Gain de risque naturel : $left_char$.ScriptValue('injury_bonus')|0-=]"
+ injury_gain_right: "Gain de risque naturel : $right_char$.ScriptValue('injury_bonus')|0-=]"
+  
+  
+ injury_risk_defender_tt: "#T $right_char$.Custom('risk_injury_header_def')]#!\n$injury_risk_body_def$\n$injury_gain_right$"
+ injury_risk_body_def: "$right_char$.Custom('risk_chance_to_die_def')] car le score de risque ([EventWindow.AccessEventWindowData.GetPortraitCharacter('right_portrait').MakeScope.Var('sc_defender_injury_risk_check').GetValue|0]) est $right_char$.Custom('risk_compared_def')] Score de réussite ([EventWindow.AccessEventWindowData.GetPortraitCharacter('right_portrait').MakeScope.Var('sc_defender_duel_success_score').GetValue|0])."
+  
+  
+ injury_risk_tt_right_attacker: "#T $right_char$.Custom('risk_injury_header')]#!\n$injury_risk_body_right$\n$injury_gain_right$"
+ injury_risk_body_right: "$right_char$.Custom('risk_chance_to_die')] car le score de risque ([EventWindow.AccessEventWindowData.GetPortraitCharacter('right_portrait').MakeScope.Var('sc_attacker_injury_risk_check').GetValue|0]) est $right_char$.Custom('risk_compared')] Score de réussite ([EventWindow.AccessEventWindowData.GetPortraitCharacter('right_portrait').MakeScope.Var('sc_attacker_duel_success_score').GetValue|0])."
+  
+  
+  
+ injury_risk_tt_left_defender: "#T $left_char$.Custom('risk_injury_header_def')]#!\n$injury_risk_body_def_left$\n$injury_gain$"
+ injury_risk_body_def_left: "$left_char$.Custom('risk_chance_to_die_def')] car le score de risque ([EventWindow.AccessEventWindowData.GetPortraitCharacter('left_portrait').MakeScope.Var('sc_defender_injury_risk_check').GetValue|0]) est $left_char$.Custom('risk_compared_def')] Score de réussite ([EventWindow.AccessEventWindowData.GetPortraitCharacter('left_portrait').MakeScope.Var('sc_defender_duel_success_score').GetValue|0])."
+  
+  
+  
+ risk_injury_none: "Aucun risque de blessure"
+ risk_injury_low: "Faible risque de blessure"
+ risk_injury_medium: "Risque moyen de blessure"
+ risk_injury_high: "Risque élevé de blessure"
+ risk_injury_very_high: "Risque de blessure très élevé"
+  
+ risk_equal: "égal à"
+ risk_lower: "plus bas que"
+ risk_higher: "plus haut que"
+  
+ risk_no_chance: "Il n'y a aucune chance de perdre à cause d'une blessure,"
+ risk_to_lose: "Il y a [SCOPE.ScriptValue('sc_attacker_injury_check_UI')|%0-] chance de perdre en raison d'une blessure,"
+ risk_to_lose_def: "Il y a [SCOPE.ScriptValue('sc_defender_injury_check_UI')|%0-] chance de perdre en raison d'une blessure,"
+  
+ chance_of_success_attacker_tt: "#t Probabilité de succès#!\n$chance_of_success_attacker_body$"
+ chance_of_success_attacker_body: "Votre score de réussite ([EventWindow.AccessEventWindowData.GetPortraitCharacter('left_portrait').MakeScope.Var('sc_attacker_duel_success_score').GetValue|0]) est $left_char$.Custom('score_compared')] celui de votre adversaire ([EventWindow.AccessEventWindowData.GetPortraitCharacter('right_portrait').MakeScope.Var('sc_defender_duel_success_score').GetValue|0]).\nPour gagner grâce à vos compétences, surpassez [EventWindow.AccessEventWindowData.GetPortraitCharacter('right_portrait').GetHerHim] de [EventWindow.AccessEventWindowData.GetPortraitCharacter('right_portrait').MakeScope.Var('success_threshold').GetValue|0] points$threshold_tip$."
+  
+ chance_of_success_defender_tt: "#t Probabilité de succès#!\n$chance_of_success_defender_body$"
+ chance_of_success_defender_body: "Votre score de réussite ([EventWindow.AccessEventWindowData.GetPortraitCharacter('left_portrait').MakeScope.Var('sc_defender_duel_success_score').GetValue|0]) est $left_char$.Custom('score_compared')] celui de votre adversaire ([EventWindow.AccessEventWindowData.GetPortraitCharacter('right_portrait').MakeScope.Var('sc_attacker_duel_success_score').GetValue|0]).\nPour gagner grâce à vos compétences, surpassez [EventWindow.AccessEventWindowData.GetPortraitCharacter('right_portrait').GetHerHim] de [EventWindow.AccessEventWindowData.GetPortraitCharacter('left_portrait').MakeScope.Var('success_threshold').GetValue|0] points$threshold_tip$."
+  
+ threshold_tip: "#low (ce nombre est réduit au dernier tour)."
+  
+ toggle_duel: "Superposition de duel"
+ duel_score: "Score des duels"
+  
+ duel_icons: "Icônes pour les options de duel*"
+ duel_icons_tt: "*Les modifications seront mises à jour au prochain tour du duel"
+ prowess_tip: "#help Des prouesses plus élevées permettent de meilleurs mouvements d'attaque.\nSi le duel dure trop longtemps, les prouesses détermineront le vainqueur."

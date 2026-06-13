@@ -1,0 +1,14 @@
+﻿l_german:
+failure: "$board_games.0001.tt.failure$"
+crit_failure: "$board_games.0001.tt.crit_failure$"
+success: "$board_games.0001.tt.success$"
+crit_success: "$board_games.0001.tt.crit_success$"
+
+boardgame_overlay: "Brettspiel Overlay"
+bg_sudden_death_losing: "Du kannst durch [board_game_winning_sudden_death|E] verlieren, wenn du nicht mehr als 10 Punkte erhalst, da du der Angreifer bist"
+bg_sudden_death_winning: "Du kannst durch [board_game_winning_sudden_death|E] gewinnen, wenn dein Gegner nicht mehr als 10 Punkte erreicht, da du der Verteidiger bist"
+bg_last_move: "Dein letzter Zug war ein [GetPlayer.MakeScope.Var('bg_move_result').GetFlagName]"
+bg_your_score: "#t Dein Score#!\nDu brauchst mehr als 10 Punkte um zu gewinnen[AddTextIf(GetPlayer.MakeScope.Var('bg_current_round').IsSet, '. Oder du überlebst 4 Runden, da du der Verteidiger bist.')]"
+bg_win_tally: "#t Spiele insgesamt: #!\nSiege: [GetPlayer.MakeScope.Var('bg_win_tally').GetValue|0+]\nNiederlagen: [GetPlayer.MakeScope.Var('bg_loss_tally').GetValue|0-]"
+bg_current_round: "#T Aktuelle Runde"
+bg_enemy_score: "#t Gegner-Score#! \nSie brauchen mehr als 10 Punkte, um zu gewinnen[AddTextIf(Not(GetPlayer.MakeScope.Var('bg_current_round').IsSet), '. Oder überleben 4 Runden, da sie der Verteidiger sind.')]" 

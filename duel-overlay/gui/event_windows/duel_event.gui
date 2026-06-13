@@ -6,8 +6,17 @@ window = {
 	widgetanchor = center
 	layer = events
 	alpha = 0
+	allow_outside = yes
 
 	datacontext = "[EventWindow.AccessEventWindowData]"
+	
+	using = Event_Window_Debug_EventTools
+	blockoverride "is_event_on_top" {
+		enabled = "[EventWindow.IsOnTop]"
+	}
+	blockoverride "is_event_on_top_close" {
+		trigger_when = "[Not(EventWindow.IsOnTop)]"
+	}
 
 	widget = {
 		visible = "[Not(GameHasMultiplePlayers)]"
@@ -221,12 +230,11 @@ window = {
 			}
 
 			### CHARACTERS
-			widget = {
+			margin_widget = {
 				name = "characters"
 				parentanchor = bottom
 				size = { 100% 100% }
-				scissor = yes
-
+				margin = { 40 0 }
 				alpha = 0
 
 				state = {
@@ -237,222 +245,227 @@ window = {
 					alpha = 1
 					duration = 0.5
 				}
-
-				### LEFT CHARACTER ###
+				
 				widget = {
-					name = "portrait_left"
-					parentanchor = bottom|left
-					position = { 40 0 }
-					size = { 300 500 }
-
-					allow_outside = no
-
-					portrait_event_duel = {
+					size = { 100% 100% }
+					scissor = yes
+					
+					### LEFT CHARACTER ###
+					widget = {
 						name = "portrait_left"
-						datacontext = "[EventWindowData.GetPortraitCharacter('left_portrait')]"
-						visible = "[And(EventWindowData.HasPortraitCharacter('left_portrait'), EventWindowData.HasPortraitCharacter('right_portrait'))]"
 						parentanchor = bottom|left
-						position = { -60 -18 }
-						size = { 930 500 }
-
-						blockoverride "portrait_button"
-						{
-							portrait_texture = "[EventWindowData.GetAnimatedEventPortraitTexture('left_portrait', 'camera_event_duel_left', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
-							alwaystransparent = "[Not(EventWindowData.ShouldShowPortraitInfo('left_portrait'))]"
-
-							tooltip_visible = "[EventWindowData.ShouldShowPortraitInfo('left_portrait')]"
-							using = tooltip_ws
-							tooltip_offset = { -150 0 }
-						}
-
-						blockoverride "highlight_visible"
-						{
-							visible = "[Or(Character.IsHovered, EventWindowData.IsCharacterHighlighted( EventWindowData.GetPortraitCharacter('left_portrait') ))]"
-							position = { -250 0 }
-						}
-
-						blockoverride "grayscale" {}
-
-						highlight_icon = {
-							name = "prison_bars"
-							visible = "[And(Character.IsImprisoned, Not(EventWindowData.ShouldHideImprisonment('left_portrait')))]"
-							visible_at_creation = no
+						position = { 0 0 }
+						size = { 300 500 }
+						
+						allow_outside = no
+						
+						portrait_event_duel = {
+							name = "portrait_left"
+							datacontext = "[EventWindowData.GetPortraitCharacter('left_portrait')]"
+							visible = "[And(EventWindowData.HasPortraitCharacter('left_portrait'), EventWindowData.HasPortraitCharacter('right_portrait'))]"
 							parentanchor = bottom|left
-							size = { 285 500 }
-
-							texture = "gfx/portraits/portrait_prison_body.dds"
-							effectname = "NoHighlight"
-							spriteType = corneredTiled
-							texture_density = 1.5
-
-							modify_texture = {
-								name = "mask"
-								texture =  "gfx/portraits/portrait_mask_event.dds"
-								spriteType = Corneredstretched
-								blend_mode = alphamultiply
+							position = { -60 -18 }
+							size = { 930 500 }
+							
+							blockoverride "portrait_button"
+							{
+								portrait_texture = "[EventWindowData.GetAnimatedEventPortraitTexture('left_portrait', 'camera_event_duel_left', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
+								alwaystransparent = "[Not(EventWindowData.ShouldShowPortraitInfo('left_portrait'))]"
+								
+								tooltip_visible = "[EventWindowData.ShouldShowPortraitInfo('left_portrait')]"
+								using = tooltip_ws
+								tooltip_offset = { -150 0 }
 							}
-						}
-					}
-				}
-
-				### RIGHT CHARACTER ###
-				widget = {
-					name = "portrait_right"
-					parentanchor = bottom|right
-					position = { -40 0 }
-					size = { 300 500 }
-
-					allow_outside = no
-
-					portrait_event_duel = {
-						name = "portrait_right"
-						datacontext = "[EventWindowData.GetPortraitCharacter('right_portrait')]"
-						visible = "[EventWindowData.HasPortraitCharacter('right_portrait')]"
-						parentanchor = bottom|right
-						position = { -0 -18 }
-						size = { 930 500 }
-
-						blockoverride "portrait_button"
-						{
-							portrait_texture = "[EventWindowData.GetAnimatedEventPortraitTexture('right_portrait', 'camera_event_duel_right', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
-							alwaystransparent = "[Not(EventWindowData.ShouldShowPortraitInfo('right_portrait'))]"
-
-							tooltip_visible = "[EventWindowData.ShouldShowPortraitInfo('right_portrait')]"
-							tooltip_offset = { -40 0 }
-							using = tooltip_es
-						}
-
-						blockoverride "highlight_visible"
-						{
-							visible = "[Or(Character.IsHovered, EventWindowData.IsCharacterHighlighted( EventWindowData.GetPortraitCharacter('right_portrait') ))]"
-							position = { 280 0 }
-						}
-
-						blockoverride "grayscale" {}
-
-						highlight_icon = {
-							name = "prison_bars"
-							visible = "[And(Character.IsImprisoned, Not(EventWindowData.ShouldHideImprisonment('right_portrait')))]"
-							visible_at_creation = no
-							parentanchor = bottom|right
-							size = { 285 500 }
-
-							texture = "gfx/portraits/portrait_prison_body.dds"
-							effectname = "NoHighlight"
-							spriteType = corneredTiled
-							texture_density = 1.5
-
-							modify_texture = {
-								name = "mask"
-								texture =  "gfx/portraits/portrait_mask_event.dds"
-								spriteType = Corneredstretched
-								blend_mode = alphamultiply
+							
+							blockoverride "highlight_visible"
+							{
+								visible = "[Or(Character.IsHovered, EventWindowData.IsCharacterHighlighted( EventWindowData.GetPortraitCharacter('left_portrait') ))]"
+								position = { -250 0 }
 							}
-						}
-					}
-				}
-
-				### COA
-				margin_widget = {
-					name = "coa"
-					parentanchor = bottom|hcenter
-					size = { 100% 170 }
-					margin_bottom = 30
-					allow_outside = yes
-
-					flowcontainer = {
-						spacing = 920
-						parentanchor = bottom|hcenter
-
-						flowcontainer = {
-							name = "coa_left"
-							parentanchor = bottom
-							direction = vertical
-							ignoreinvisible = yes
-
-							event_portrait_status_icons_left = {
-								datacontext = "[EventWindowData.GetPortraitCharacter('left_portrait')]"
-								visible = "[EventWindowData.ShouldShowPortraitInfo('left_portrait')]"
-							}
-
-							spacer = {
-								size = { 140 0 }
-							}
-
-							widget = {
-								datacontext = "[EventWindowData.GetPortraitCharacter('lower_left_portrait')]"
-								visible = "[EventWindowData.HasPortraitCharacter('lower_left_portrait')]"
-								size = { 140 150 }
-
-								portrait_event_small = {
-									name = "portrait_left_small_1"
-									parentanchor = center
-									position = { 0 -4 }
-
-									blockoverride "portrait_button"
-									{
-										portrait_texture = "[EventWindowData.GetStaticEventPortraitTexture('lower_left_portrait', 'camera_shoulders', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
-										alwaystransparent = "[Not(EventWindowData.ShouldShowPortraitInfo('lower_left_portrait'))]"
-										tooltip_visible = "[EventWindowData.ShouldShowPortraitInfo('lower_left_portrait')]"
-									}
-
-									blockoverride "highlight_visible"
-									{
-										visible = "[Or(Character.IsHovered, EventWindowData.IsCharacterHighlighted( EventWindowData.GetPortraitCharacter('lower_left_portrait') ))]"
-									}
-
-									blockoverride "status_icons" {}
-									blockoverride "opinion_box" {}
-									blockoverride "grayscale" {}
-
-									blockoverride "coa"
-									{
-										event_portrait_status_icons_left = {
-											visible = "[EventWindowData.ShouldShowPortraitInfo('lower_right_portrait')]"
-											parentanchor = bottom|left
-											position = { -15 -5 }
-											scale = 0.8
-
-											background = {
-												using = Background_Bottom_Fade
-												margin = { 5 15 }
-												using = Color_Black
-												using = Mask_Rough_Edges
-												alpha =  0.5
-
-												modify_texture = {
-													texture = "gfx/interface/window_event/event_character_status_icons_bg_overlay.dds"
-													spriteType = Corneredstretched
-													spriteborder = { 0 0 }
-													blend_mode = overlay
-												}
-											}
-										}
-									}
-
-									text_label_center = {
-										parentanchor = bottom|hcenter
-										position = { 20 -5 }
-										alwaystransparent = yes
-										text = "[Character.GetShortUINameNoTooltip]"
-										max_width = 115
-										align = center
-										fontsize_min = 12
-									}
+							
+							blockoverride "grayscale" {}
+							
+							highlight_icon = {
+								name = "prison_bars"
+								visible = "[And(Character.IsImprisoned, Not(EventWindowData.ShouldHideImprisonment('left_portrait')))]"
+								visible_at_creation = no
+								parentanchor = bottom|left
+								size = { 285 500 }
+								
+								texture = "gfx/portraits/portrait_prison_body.dds"
+								effectname = "NoHighlight"
+								spriteType = corneredTiled
+								texture_density = 1.5
+								
+								modify_texture = {
+									name = "mask"
+									texture =  "gfx/portraits/portrait_mask_event.dds"
+									spriteType = Corneredstretched
+									blend_mode = alphamultiply
 								}
 							}
 						}
-
+					}
+					
+					### RIGHT CHARACTER ###
+					widget = {
+						name = "portrait_right"
+						parentanchor = bottom|right
+						position = { 0 0 }
+						size = { 300 500 }
+						
+						allow_outside = no
+						
+						portrait_event_duel = {
+							name = "portrait_right"
+							datacontext = "[EventWindowData.GetPortraitCharacter('right_portrait')]"
+							visible = "[EventWindowData.HasPortraitCharacter('right_portrait')]"
+							parentanchor = bottom|right
+							position = { -0 -18 }
+							size = { 930 500 }
+							
+							blockoverride "portrait_button"
+							{
+								portrait_texture = "[EventWindowData.GetAnimatedEventPortraitTexture('right_portrait', 'camera_event_duel_right', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
+								alwaystransparent = "[Not(EventWindowData.ShouldShowPortraitInfo('right_portrait'))]"
+								
+								tooltip_visible = "[EventWindowData.ShouldShowPortraitInfo('right_portrait')]"
+								tooltip_offset = { -40 0 }
+								using = tooltip_es
+							}
+							
+							blockoverride "highlight_visible"
+							{
+								visible = "[Or(Character.IsHovered, EventWindowData.IsCharacterHighlighted( EventWindowData.GetPortraitCharacter('right_portrait') ))]"
+								position = { 280 0 }
+							}
+							
+							blockoverride "grayscale" {}
+							
+							highlight_icon = {
+								name = "prison_bars"
+								visible = "[And(Character.IsImprisoned, Not(EventWindowData.ShouldHideImprisonment('right_portrait')))]"
+								visible_at_creation = no
+								parentanchor = bottom|right
+								size = { 285 500 }
+								
+								texture = "gfx/portraits/portrait_prison_body.dds"
+								effectname = "NoHighlight"
+								spriteType = corneredTiled
+								texture_density = 1.5
+								
+								modify_texture = {
+									name = "mask"
+									texture =  "gfx/portraits/portrait_mask_event.dds"
+									spriteType = Corneredstretched
+									blend_mode = alphamultiply
+								}
+							}
+						}
+					}
+					
+					### COA
+					margin_widget = {
+						name = "coa"
+						parentanchor = bottom|hcenter
+						size = { 100% 170 }
+						margin_bottom = 30
+						allow_outside = yes
+						
 						flowcontainer = {
-							name = "coa_right"
-							parentanchor = bottom
-							direction = vertical
-							ignoreinvisible = yes
-
-							event_portrait_status_icons_right = {
-								datacontext = "[EventWindowData.GetPortraitCharacter('right_portrait')]"
-								visible = "[EventWindowData.ShouldShowPortraitInfo('right_portrait')]"
-								parentanchor = right
+							spacing = 920
+							parentanchor = bottom|hcenter
+							
+							flowcontainer = {
+								name = "coa_left"
+								parentanchor = bottom
+								direction = vertical
+								ignoreinvisible = yes
+								
+								event_portrait_status_icons_left = {
+									datacontext = "[EventWindowData.GetPortraitCharacter('left_portrait')]"
+									visible = "[EventWindowData.ShouldShowPortraitInfo('left_portrait')]"
+								}
+								
+								spacer = {
+									size = { 140 0 }
+								}
+								
+								widget = {
+									datacontext = "[EventWindowData.GetPortraitCharacter('lower_left_portrait')]"
+									visible = "[EventWindowData.HasPortraitCharacter('lower_left_portrait')]"
+									size = { 140 150 }
+									
+									portrait_event_small = {
+										name = "portrait_left_small_1"
+										parentanchor = center
+										position = { 0 -4 }
+										
+										blockoverride "portrait_button"
+										{
+											portrait_texture = "[EventWindowData.GetStaticEventPortraitTexture('lower_left_portrait', 'camera_shoulders', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
+											alwaystransparent = "[Not(EventWindowData.ShouldShowPortraitInfo('lower_left_portrait'))]"
+											tooltip_visible = "[EventWindowData.ShouldShowPortraitInfo('lower_left_portrait')]"
+										}
+										
+										blockoverride "highlight_visible"
+										{
+											visible = "[Or(Character.IsHovered, EventWindowData.IsCharacterHighlighted( EventWindowData.GetPortraitCharacter('lower_left_portrait') ))]"
+										}
+										
+										blockoverride "status_icons" {}
+										blockoverride "opinion_box" {}
+										blockoverride "grayscale" {}
+										
+										blockoverride "coa"
+										{
+											event_portrait_status_icons_left = {
+												visible = "[EventWindowData.ShouldShowPortraitInfo('lower_right_portrait')]"
+												parentanchor = bottom|left
+												position = { -15 -5 }
+												scale = 0.8
+												
+												background = {
+													using = Background_Bottom_Fade
+													margin = { 5 15 }
+													using = Color_Black
+													using = Mask_Rough_Edges
+													alpha =  0.5
+													
+													modify_texture = {
+														texture = "gfx/interface/window_event/event_character_status_icons_bg_overlay.dds"
+														spriteType = Corneredstretched
+														spriteborder = { 0 0 }
+														blend_mode = overlay
+													}
+												}
+											}
+										}
+										
+										text_label_center = {
+											parentanchor = bottom|hcenter
+											position = { 20 -5 }
+											alwaystransparent = yes
+											text = "[Character.GetShortUINameNoTooltip]"
+											max_width = 115
+											align = center
+											fontsize_min = 12
+										}
+									}
+								}
+							}
+							
+							flowcontainer = {
+								name = "coa_right"
+								parentanchor = bottom
+								direction = vertical
+								ignoreinvisible = yes
+								
+								event_portrait_status_icons_right = {
+									datacontext = "[EventWindowData.GetPortraitCharacter('right_portrait')]"
+									visible = "[EventWindowData.ShouldShowPortraitInfo('right_portrait')]"
+									parentanchor = right
+								}
 							}
 						}
 					}
@@ -471,18 +484,6 @@ window = {
 
 					vbox = {
 						name = "description_and_options"
-
-						duel_dud = {
-							blockoverride "size" {
-								size = { 0 45 }
-							}
-						}
-
-						chess_dud = {
-							blockoverride "size" {
-								size = { 0 50 }
-							}
-						}
 
 						state = {
 							name = appear
@@ -546,47 +547,94 @@ window = {
 					}
 				}
 			}
-
-			# mod
-			duel_dud = {
-				position = { 0 133 }
-				alwaystransparent = no
-
-				blockoverride "size" {
-					size = { 100% 70 }
-				}
-				duel_overlay = { }
-				duel_overlay_defender = { }
-			}
-
-			# this looks weird, but I'm doing it to black the portrait tooltip. I don't want to disable it completely.
-			chess_dud = {
-				alwaystransparent = no
-				position = { 0 133 }
-				blockoverride "size" {
-					size = { 100% 70 }
-				}
-				vbox = {
-					visible = "[GetPlayer.MakeScope.Var('engaged_in_board_game').IsSet]"
-					layoutpolicy_horizontal = expanding
-					chess_overlay = {
-						visible = "[Not(GetPlayer.MakeScope.Var('bg_current_round').IsSet)]"
-					}
-					chess_overlay = {
-						visible = "[GetPlayer.MakeScope.Var('bg_current_round').IsSet]"
-						blockoverride "round" {
-							datacontext = "[GetPlayer]"
-						}
-					}
-					expand = { }
-				}
-			}
-
 		}
 	}
+	
+	widget = {
+		size = { 410 100% }
+		allow_outside = yes
+		alwaystransparent = yes
+		blockoverride "event_tooltips_position" {
+			position = { 120 0 }
+			parentanchor = bottom
+			widgetanchor = bottom|right	
+		}
+		using = Event_Window_Debug_OptionTooltips
+	}
 
-	# mod
-	event_settings = {
-		position = { -94 57 }
+	flowcontainer = {
+		name = "debug_stuff"
+		visible = "[InDebugMode]"
+		parentanchor = top|right
+		position = { -40 135 }
+		ignoreinvisible = yes
+
+		button_round = {
+			alwaystransparent = no
+			tooltip = "REGENERATE_EVENT_CONTENTS"
+			using = tooltip_below
+
+			using = Animation_ShowHide_Quick
+			onclick = "[EventWindow.ResetContents]"
+
+			button_replace = {
+				parentanchor = center
+				alwaystransparent = yes
+			}
+		}
+
+		button_round = {
+			size = { 40 40 }
+
+			button_icon = {
+				size = { 100% 100% }
+				texture = "gfx/interface/icons/flat_icons/data_system.dds"
+				tooltip = "TOGGLE_DATA_SYSTEM"
+				using = tooltip_below
+				onclick = "[ExecuteConsoleCommand('Localization.ToggleSkipDataSystemInLocOutput')]"
+				fontsize = 24
+			}
+		}
+
+		button_round = {
+			size = { 40 40 }
+			button_copy = {
+				parentanchor = center
+				onclick = "[EventWindowData.CopyToClipboard]"
+				tooltip = "COPY_EVENT_CONTENTS"
+			}
+		}
+
+		container = {
+			tooltip = "[EventWindowData.GetTriggerBreakdown]"
+			using = tooltip_below
+			icon = {
+				visible = "[EventWindowData.IsTriggerFulfilled]"
+				size = { 40 40 }
+				texture = "gfx/interface/icons/symbols/icon_check.dds"
+			}
+
+			icon = {
+				visible = "[Not( EventWindowData.IsTriggerFulfilled )]"
+				size = { 40 40 }
+				texture = "gfx/interface/icons/symbols/icon_cross.dds"
+			}
+		}
+
+		button = {
+			name = "debug_icon"
+			size = { 40 40 }
+
+			button = {
+				size = { 100% 100% }
+				tooltip = "[EventWindowData.GetDebugInfo]"
+				using = tooltip_below
+				onclick = "[EventWindowData.CopyToClipboard]"
+				onrightclick = "[EventWindowData.DebugOpen]"
+				button_ignore = none
+				raw_text = "?"
+				fontsize = 24
+			}
+		}
 	}
 }
